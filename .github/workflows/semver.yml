@@ -109,7 +109,7 @@ jobs:
         if: env.BREAK_APPROVED != 'true'
         with:
           toolchain: nightly-2026-05-05
-      - uses: Swatinem/rust-cache@c8037a86dde8214a8310e9f54a8fc61ab362aa31 # v2
+      - uses: Swatinem/rust-cache@eedcf2fb1c22f010a0eb66b92f378c110977f266 # v2
         if: env.BREAK_APPROVED != 'true'
       - name: Install cargo-public-api
         if: env.BREAK_APPROVED != 'true'

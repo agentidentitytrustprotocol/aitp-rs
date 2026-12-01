@@ -94,7 +94,7 @@ jobs:
         with:
           toolchain: "1.90.0"        # match rust-toolchain.toml
           targets: ${{ matrix.target }}
-      - uses: Swatinem/rust-cache@c8037a86dde8214a8310e9f54a8fc61ab362aa31 # v2
+      - uses: Swatinem/rust-cache@eedcf2fb1c22f010a0eb66b92f378c110977f266 # v2
         if: ${{ !matrix.musl }}
         with:
           workspaces: bindings/aitp-node
@@ -220,7 +220,7 @@ jobs:
           NPM_CONFIG_PROVENANCE: 'true'
       - name: Attach native binaries to GitHub Release
         if: ${{ github.event_name == 'push' }}
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
           files: bindings/aitp-node/artifacts/*.node
           fail_on_unmatched_files: true
@@ -251,7 +251,7 @@ jobs:
         run: echo "version=${GITHUB_REF_NAME#aitp-node-v}" >> "$GITHUB_OUTPUT"
       - name: Mint GitHub App token (scoped to ${{ matrix.repo }})
         id: app
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.AITP_BOT_CLIENT_ID }}
           private-key: ${{ secrets.AITP_BOT_PRIVATE_KEY }}
