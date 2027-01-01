@@ -87,11 +87,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
         with:
           ref: ${{ (github.event_name == 'workflow_dispatch' && needs.version.outputs.publish == 'true') && format('refs/tags/aitp-cli-v{0}', needs.version.outputs.version) || github.ref }}
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: "1.90.0"        # match rust-toolchain.toml
           targets: ${{ matrix.target }}
-      - uses: Swatinem/rust-cache@c8037a86dde8214a8310e9f54a8fc61ab362aa31 # v2
+      - uses: Swatinem/rust-cache@40880b8e0c0c94957362ab1608d2c2b424e2f026 # v2
         with:
           key: cli-${{ matrix.target }}
       - name: Build
