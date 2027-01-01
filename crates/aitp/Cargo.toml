@@ -80,7 +80,7 @@ proptest = { workspace = true }
 criterion = { workspace = true }
 boon = { workspace = true }
 jsonwebtoken = { workspace = true }
-metrics-util = { version = "0.20", default-features = false, features = ["debugging"] }
+metrics-util = { version = "0.21", default-features = false, features = ["debugging"] }
 
 [[test]]
 name = "seam_surface"
