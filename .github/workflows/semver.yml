@@ -73,7 +73,7 @@ jobs:
           [ -n "$base" ] || { echo "::error::no baseline commit for event '$EVENT_NAME'"; exit 1; }
           echo "baseline=$base break-approved=$approved"
           { echo "BASELINE=$base"; echo "BREAK_APPROVED=$approved"; } >>"$GITHUB_ENV"
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master (stable)
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master (stable)
         with:
           toolchain: stable
       - name: An approved break needs a CHANGELOG BREAKING entry
@@ -85,7 +85,7 @@ jobs:
       # `fetch-depth: 0`.
       - name: aitp (blocking)
         if: env.BREAK_APPROVED != 'true'
-        uses: obi1kenobi/cargo-semver-checks-action@6b69fcf40e9b5fb17adeb57e4b6ecd020649a239 # v2
+        uses: obi1kenobi/cargo-semver-checks-action@ca1782ea2c032f531b2c3fc696c447fa4962536d # v2
         with:
           package: aitp
           baseline-rev: ${{ env.BASELINE }}
@@ -95,7 +95,7 @@ jobs:
       # Advisory: a break in aitp-experimental is reported, never blocks.
       - name: aitp-experimental (advisory)
         continue-on-error: true
-        uses: obi1kenobi/cargo-semver-checks-action@6b69fcf40e9b5fb17adeb57e4b6ecd020649a239 # v2
+        uses: obi1kenobi/cargo-semver-checks-action@ca1782ea2c032f531b2c3fc696c447fa4962536d # v2
         with:
           baseline-rev: ${{ env.BASELINE }}
           exclude: ${{ env.UNCHECKED_CRATES }},aitp
@@ -105,11 +105,11 @@ jobs:
       # for the PR head and compared with the one committed at the base.
       # The head is generated here, not read from the PR, so a PR that
       # skips `make public-api` is still checked.
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master (nightly)
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master (nightly)
         if: env.BREAK_APPROVED != 'true'
         with:
           toolchain: nightly-2026-05-05
-      - uses: Swatinem/rust-cache@c8037a86dde8214a8310e9f54a8fc61ab362aa31 # v2
+      - uses: Swatinem/rust-cache@40880b8e0c0c94957362ab1608d2c2b424e2f026 # v2
         if: env.BREAK_APPROVED != 'true'
       - name: Install cargo-public-api
         if: env.BREAK_APPROVED != 'true'

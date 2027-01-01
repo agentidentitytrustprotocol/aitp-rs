@@ -165,7 +165,7 @@ jobs:
           packages-dir: dist
       - name: Attach wheels + sdist to GitHub Release
         if: ${{ github.event_name == 'push' }}
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           files: |
             dist/*.whl
@@ -188,14 +188,14 @@ jobs:
         run: echo "version=${GITHUB_REF_NAME#aitp-py-v}" >> "$GITHUB_OUTPUT"
       - name: Mint GitHub App token (scoped to aitp-playground)
         id: app
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ vars.AITP_BOT_CLIENT_ID }}
           private-key: ${{ secrets.AITP_BOT_PRIVATE_KEY }}
           owner: agentidentitytrustprotocol
           repositories: aitp-playground
       - name: Dispatch aitp-released (uv)
-        uses: peter-evans/repository-dispatch@28959ce8df70de7be546dd1250a005dd32156697 # v4.0.1
+        uses: peter-evans/repository-dispatch@3f40440ec41d4ddbb8d5547227de8c83cd0ca85d # v4.0.2
         with:
           token: ${{ steps.app.outputs.token }}
           repository: agentidentitytrustprotocol/aitp-playground

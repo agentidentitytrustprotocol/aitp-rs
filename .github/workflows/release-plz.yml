@@ -34,7 +34,7 @@ jobs:
     steps:
       - name: Mint GitHub App token
         id: app
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ vars.AITP_BOT_CLIENT_ID }}
           private-key: ${{ secrets.AITP_BOT_PRIVATE_KEY }}
@@ -43,10 +43,10 @@ jobs:
         with:
           fetch-depth: 0
           token: ${{ steps.app.outputs.token }}
-      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master (stable)
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master (stable)
         with:
           toolchain: stable
-      - uses: MarcoIeni/release-plz-action@b8d6b54b02889ff2ae2bb82e8b57c3a8fc1683a5 # v0.5.139
+      - uses: MarcoIeni/release-plz-action@657f8e1af14ddd2a742c9aa156dcf4074329f273 # v0.5.150
         # Bumped from v0.5 (2eb1d8b) specifically to pick up this action's
         # internal `cargo-semver-checks@0.48` -> `0.50` pin, matching
         # ci.yml's own (unpinned) cargo-semver-checks resolution. 0.48
